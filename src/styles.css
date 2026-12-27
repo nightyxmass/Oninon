@@ -6277,3 +6277,155 @@ html.oled-mode #root::after {
     transition: none;
   }
 }
+
+/* Website dock: Mac-style taskbar with hover slide and click bounce */
+.web-landing {
+  align-content: center;
+  gap: 28px;
+}
+
+.web-landing-card {
+  animation-delay: 0s;
+}
+
+.web-dock {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  padding: 12px 18px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  animation: web-dock-in 0.8s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+
+.web-dock-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #fff;
+  text-decoration: none;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: web-dock-slot-in 0.6s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+
+.web-dock-item:hover {
+  transform: translateY(-10px);
+}
+
+.web-dock-item:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+  border-radius: 14px;
+}
+
+.web-dock-icon {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  overflow: hidden;
+}
+
+.web-dock-icon svg {
+  width: 34px;
+  height: 34px;
+  fill: #fff;
+}
+
+.web-dock-item .logo-mark {
+  width: 44px;
+  height: 44px;
+}
+
+.web-dock-tip {
+  position: absolute;
+  top: -34px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(20, 24, 40, 0.75);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none;
+}
+
+.web-dock-item:hover .web-dock-tip,
+.web-dock-item:focus-visible .web-dock-tip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.web-dock-item.is-bouncing .web-dock-icon {
+  animation: web-dock-bounce 0.7s cubic-bezier(0.3, 0, 0.3, 1);
+}
+
+@keyframes web-dock-in {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes web-dock-slot-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes web-dock-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  25% {
+    transform: translateY(-26px);
+  }
+  50% {
+    transform: translateY(0);
+  }
+  70% {
+    transform: translateY(-10px);
+  }
+}
+
+@media (max-width: 520px) {
+  .web-dock {
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  .web-dock-icon {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .web-dock,
+  .web-dock-item,
+  .web-dock-item.is-bouncing .web-dock-icon {
+    animation: none;
+  }
+}

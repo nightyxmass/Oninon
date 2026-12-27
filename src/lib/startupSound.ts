@@ -50,6 +50,20 @@ export function resetStartupSound(): void {
   }
 }
 
+/** The sound played when the app or website closes. */
+export const CLOSE_SOUND = '/sounds/windows-shutdown_lWRhnkD.mp3';
+
+/** Play the shutdown sound. It plays once, then the page can close. */
+export function playCloseSound(): void {
+  try {
+    const audio = new Audio(CLOSE_SOUND);
+    audio.volume = 0.8;
+    void audio.play().catch(() => undefined);
+  } catch {
+    // Audio is not available; the page closes without a sound.
+  }
+}
+
 /**
  * Play the start-up sound once. Browsers block audio until the user interacts,
  * so when that happens the sound plays on the first click or key press.
