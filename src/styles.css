@@ -6312,7 +6312,7 @@ html.oled-mode #root::after {
   color: #fff;
   text-decoration: none;
   transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
-  animation: web-dock-slot-in 0.6s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+  animation: web-dock-slot-in 0.6s cubic-bezier(0.2, 0.9, 0.2, 1) backwards;
 }
 
 .web-dock-item:hover {
