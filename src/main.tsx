@@ -6,6 +6,7 @@ import './styles.css';
 import { App } from './App';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { OledOverlay } from './components/OledOverlay';
+import { WebLanding } from './components/WebLanding';
 import { isLiveWindow, isOledWindow } from './lib/bridge';
 import { applyFakeOledToDocument } from './lib/fakeOled';
 import { ToastProvider } from './state/ToastContext';
@@ -52,6 +53,13 @@ if (isOledWindow()) {
           <LiveWallpaper />
         </Suspense>
       </ErrorBoundary>
+    </StrictMode>,
+  );
+} else if (!window.oninon && !window.location.hash) {
+  // Website home page (no #hash): show the simple landing page.
+  root.render(
+    <StrictMode>
+      <WebLanding />
     </StrictMode>,
   );
 } else {
