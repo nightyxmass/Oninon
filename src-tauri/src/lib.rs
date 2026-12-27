@@ -373,6 +373,17 @@ fn wallpaper_stop_live(app: AppHandle) -> Value {
 /* App entry                                                        */
 /* ---------------------------------------------------------------- */
 
+/// Finish a close that the web page held back so the shutdown sound could finish.
+#[tauri::command]
+fn window_close_now(window: tauri::WebviewWindow) {
+    #[cfg(not(target_os = "macos"))]
+    {
+        live::stop(window.app_handle());
+        tuning::stop_fake_oled(window.app_handle());
+    }
+    let _ = window.destroy();
+}
+
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
@@ -403,17 +414,17 @@ pub fn run() {
                     if live_active {
                         api.prevent_close();
                         let _ = window.hide();
+                        return;
                     }
                 }
-                #[cfg(not(target_os = "macos"))]
-                {
-                    let _ = api;
-                    live::stop(window.app_handle());
-                    tuning::stop_fake_oled(window.app_handle());
-                }
+                // Stop the close. The web page plays the shutdown sound, then calls
+                // window_close_now, which finishes the close.
+                api.prevent_close();
+                let _ = window.emit("app:close-requested", ());
             }
         })
         .invoke_handler(tauri::generate_handler![
+            window_close_now,
             app_info,
             updates_get_state,
             wallpaper_get_state,

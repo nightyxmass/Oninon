@@ -101,5 +101,11 @@
     getFakeOled: function () {
       return invoke('fake_oled_get');
     },
+    onCloseRequested: function (callback) {
+      return listen('app:close-requested', callback);
+    },
+    closeNow: function () {
+      return invoke('window_close_now');
+    },
   };
 })();

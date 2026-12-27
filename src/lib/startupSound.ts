@@ -65,6 +65,24 @@ export function playCloseSound(): void {
 }
 
 /**
+ * Play the shutdown sound and resolve when it ends. Resolves at once if the sound
+ * cannot play, so the window never stays open.
+ */
+export function playCloseSoundAndWait(): Promise<void> {
+  return new Promise((resolve) => {
+    try {
+      const audio = new Audio(CLOSE_SOUND);
+      audio.volume = 0.8;
+      audio.onended = () => resolve();
+      audio.onerror = () => resolve();
+      void audio.play().catch(() => resolve());
+    } catch {
+      resolve();
+    }
+  });
+}
+
+/**
  * Play the start-up sound once. Browsers block audio until the user interacts,
  * so when that happens the sound plays on the first click or key press.
  */

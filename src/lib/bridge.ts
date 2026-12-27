@@ -151,6 +151,8 @@ function createWebBridge(): DesktopBridge {
         : undefined,
     }),
     getFakeOled: async (): Promise<FakeOledState> => ({ active: false }),
+    onCloseRequested: () => () => undefined,
+    closeNow: async () => undefined,
   };
 }
 

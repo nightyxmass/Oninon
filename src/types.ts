@@ -282,4 +282,6 @@ export interface DesktopBridge {
   optimizerClean: (target: 'temp' | 'app') => Promise<OptimizerCleanResult>;
   setFakeOled: (payload: FakeOledPayload) => Promise<FakeOledResult>;
   getFakeOled: () => Promise<FakeOledState>;
+  onCloseRequested: (callback: () => void) => () => void;
+  closeNow: () => Promise<void>;
 }

@@ -36,7 +36,7 @@ import { Sidebar, type Page } from './components/Sidebar';
 import { Logo } from './components/Logo';
 import { Intro, markIntroSeen, shouldShowIntro } from './components/Intro';
 import { applyMusic } from './lib/music';
-import { playStartupSound } from './lib/startupSound';
+import { playCloseSoundAndWait, playStartupSound } from './lib/startupSound';
 import { applyTheme, watchSystemTheme } from './lib/theme';
 import { ExplorePage } from './pages/Explore';
 
@@ -265,6 +265,14 @@ export function App() {
     if (!ready) return;
     playStartupSound(settings.startupSound);
   }, [ready, settings.startupSound]);
+
+  // Desktop close: play the shutdown sound, wait for it to end, then close the window.
+  useEffect(() => {
+    if (!isDesktopApp || typeof bridge.onCloseRequested !== 'function') return;
+    return bridge.onCloseRequested(() => {
+      void playCloseSoundAndWait().then(() => bridge.closeNow());
+    });
+  }, []);
 
   // Background music follows the saved setting. It is off until the user turns it on.
   useEffect(() => {
